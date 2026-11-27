@@ -3,6 +3,19 @@
 Research snapshot: 2026-11-27. Access rules change, so every adapter must store
 the applicable terms URL and a `last_reviewed_at` date.
 
+## Current implementation snapshot
+
+One unified Chrome extension implements read-only discovery for Jobicy, Remote
+OK, Remotive, Arbeitnow, and user-configured Greenhouse, Lever, and Ashby
+boards. These adapters share normalized records, source-qualified IDs,
+background-owned pagination sessions, and a fully-remote hard gate.
+
+Himalayas, Adzuna, Jooble, Careerjet, USAJOBS, and ReliefWeb are registered as
+backend-required rather than placing credentials or server responsibilities in
+the browser. We Work Remotely is disabled pending clarification of its API/RSS
+service terms. All consumer and specialist surfaces without an enabled adapter
+are represented as local manual search plans with no host access.
+
 ## Access classes
 
 - **A — Official structured discovery:** public or registered API/RSS designed

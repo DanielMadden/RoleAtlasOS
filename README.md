@@ -81,9 +81,11 @@ approved APIs, feeds, alerts, and user-added links
 
 ## MVP source strategy
 
-The first adapter wave should use Greenhouse, Lever, Ashby, We Work Remotely,
-Remote OK, and Jobicy. Later planned adapters include Himalayas, Arbeitnow,
-Adzuna, Jooble, Careerjet, USAJOBS, Hacker News Jobs, and ReliefWeb.
+The unified extension currently searches Jobicy, Remote OK, Remotive,
+Arbeitnow, and configured Greenhouse, Lever, and Ashby employer boards. Sources
+that need credentials, server-side rate limiting, or private configuration are
+registered for the future local service rather than exposing secrets in the
+browser. We Work Remotely remains disabled pending policy clarification.
 
 LinkedIn and Indeed currently prohibit the scraping and automated activity this
 product would otherwise need. Google Jobs does not provide a seeker-side job
@@ -94,9 +96,10 @@ See the full [source inventory](docs/SOURCES.md).
 
 ## Project status
 
-The product definition is ready for review. A first Manifest V3 search
-extension now implements permitted Jobicy tag search and cursor pagination plus
-local-only manual search plans for LinkedIn. No application automation or
+The product definition is ready for review. One Manifest V3 extension now hosts
+seven permitted discovery adapters, source-specific pagination, a central
+remote-only gate, persistent search sessions, and local-only manual plans for
+restricted or unsupported platforms. No application automation or
 personal-data store has been implemented yet. See the
 [extension README](apps/browser-extension/README.md).
 

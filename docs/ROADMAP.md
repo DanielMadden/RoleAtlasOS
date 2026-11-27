@@ -36,7 +36,15 @@ Started early as a reusable foundation:
 
 - [x] Manifest V3 extension shell
 - [x] Jobicy tag search and cursor pagination
-- [x] LinkedIn manual search-plan storage with no LinkedIn page access
+- [x] Remote OK and Remotive feed adapters with client-side pagination
+- [x] Arbeitnow page adapter for the German and UK feeds
+- [x] Greenhouse, Lever, and Ashby employer-board adapters
+- [x] Unified background search sessions and source-qualified deduplication
+- [x] Central fully-remote gate before results enter the extension queue
+- [x] Manual search-plan storage across restricted and unsupported platforms
+- [x] No LinkedIn, Indeed, Google Jobs, or Glassdoor page access
+- [ ] Local service for credentialed, CORS-incompatible, and scheduled sources
+- [ ] Curated employer-board registry for Greenhouse, Lever, and Ashby tenants
 
 ## Phase 2 — Ranking and feedback
 
@@ -77,7 +85,7 @@ Cover letters and recommendation letters are not part of the initial scope.
 
 ## Phase 5 — Broader source coverage
 
-- Adzuna, Jooble, Careerjet, USAJOBS, Himalayas, Arbeitnow, Remotive,
+- Adzuna, Jooble, Careerjet, USAJOBS, Himalayas,
   Hacker News Jobs, and ReliefWeb
 - Additional ATS providers after per-provider terms review
 - User-forwarded alert ingestion for LinkedIn, Indeed, Google, and Glassdoor

@@ -1,51 +1,47 @@
-import { buildJobicyUrl, parseJobicyPage, validateFilters } from "./shared/jobicy";
-import { parseSearchRequest } from "./shared/request";
-import type { SearchRequest, SearchResponse } from "./shared/types";
+import { cancelSession, getSession, nextSession, startSession } from "./core/search-sessions";
+import { UpstreamError } from "./core/network";
+import type { EnabledSourceId, SearchMessage, SearchResponse, SourceConfig, SearchQuery } from "./core/types";
 
-async function searchJobicy(request: SearchRequest): Promise<SearchResponse> {
+const ENABLED_SOURCE_IDS = new Set<EnabledSourceId>(["jobicy", "remote-ok", "remotive", "arbeitnow", "greenhouse", "lever", "ashby"]);
+
+function parseMessage(value: unknown): SearchMessage {
+  if (!value || typeof value !== "object") throw new Error("Invalid extension request.");
+  const message = value as Record<string, unknown>;
+  if (message.type === "SEARCH_START") {
+    if (typeof message.sourceId !== "string" || !ENABLED_SOURCE_IDS.has(message.sourceId as EnabledSourceId)) throw new Error("Invalid source.");
+    if (!message.query || typeof message.query !== "object" || !message.config || typeof message.config !== "object") throw new Error("Invalid search request.");
+    return { type: "SEARCH_START", sourceId: message.sourceId as EnabledSourceId, query: message.query as SearchQuery, config: message.config as SourceConfig };
+  }
+  if (["SEARCH_NEXT", "SEARCH_GET", "SEARCH_CANCEL"].includes(String(message.type))) {
+    if (typeof message.sessionId !== "string" || !/^[0-9a-f-]{36}$/i.test(message.sessionId)) throw new Error("Invalid search session.");
+    return { type: message.type as "SEARCH_NEXT" | "SEARCH_GET" | "SEARCH_CANCEL", sessionId: message.sessionId };
+  }
+  throw new Error("Unsupported extension request.");
+}
+
+async function handle(rawMessage: unknown): Promise<SearchResponse> {
   try {
-    const filters = validateFilters(request.filters);
-    const cursor = typeof request.cursor === "string" ? request.cursor : undefined;
-    const url = buildJobicyUrl(filters, cursor);
-    const response = await fetch(url, {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      credentials: "omit",
-      redirect: "error",
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      return {
-        ok: false,
-        error: response.status === 429 ? "Jobicy rate limit reached." : `Jobicy request failed (${response.status}).`,
-        retryAfter: response.headers.get("Retry-After") ?? undefined
-      };
-    }
-
-    const contentType = response.headers.get("Content-Type") ?? "";
-    if (!contentType.toLowerCase().includes("application/json")) {
-      return { ok: false, error: "Jobicy returned an unexpected content type." };
-    }
-
-    return { ok: true, page: parseJobicyPage(await response.json()) };
-  } catch {
-    return { ok: false, error: "Unable to reach Jobicy." };
+    const message = parseMessage(rawMessage);
+    if (message.type === "SEARCH_START") return { ok: true, session: await startSession(message.sourceId, message.query, message.config) };
+    if (message.type === "SEARCH_NEXT") return { ok: true, session: await nextSession(message.sessionId) };
+    if (message.type === "SEARCH_GET") return { ok: true, session: await getSession(message.sessionId) };
+    await cancelSession(message.sessionId);
+    return { ok: true };
+  } catch (error) {
+    const isRateLimit = error instanceof UpstreamError && error.status === 429;
+    const message = error instanceof Error ? error.message : "Search failed.";
+    return {
+      ok: false,
+      error: {
+        code: isRateLimit ? "rate_limited" : message.includes("session") ? "session_missing" : "upstream_error",
+        message,
+        retryAfter: error instanceof UpstreamError ? error.retryAfter : undefined
+      }
+    };
   }
 }
 
 chrome.runtime.onMessage.addListener((message: unknown, _sender, sendResponse) => {
-  let request: SearchRequest;
-  try {
-    request = parseSearchRequest(message);
-  } catch (error) {
-    sendResponse({
-      ok: false,
-      error: error instanceof Error ? error.message : "Invalid extension request."
-    } satisfies SearchResponse);
-    return false;
-  }
-
-  void searchJobicy(request).then(sendResponse);
+  void handle(message).then(sendResponse);
   return true;
 });

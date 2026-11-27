@@ -9,56 +9,68 @@
   <body>
     <main>
       <header>
-        <p class="eyebrow">ROLEATLASOS</p>
-        <h1>Remote role search</h1>
-        <p>Search permitted feeds and keep restricted-site searches manual.</p>
+        <p class="eyebrow">ROLEATLASOS · ONE EXTENSION</p>
+        <h1>Unified remote-role search</h1>
+        <p>Search permitted feeds and employer boards. Keep restricted platforms manual.</p>
       </header>
 
       <section aria-labelledby="feed-heading">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">ALLOWED API</p>
-            <h2 id="feed-heading">Jobicy</h2>
+            <p class="eyebrow">AUTOMATED DISCOVERY</p>
+            <h2 id="feed-heading">Choose a source</h2>
           </div>
-          <span class="policy policy--allowed">Tag + cursor search</span>
+          <span id="sourcePolicy" class="policy policy--allowed">Allowed API</span>
         </div>
 
         <form id="jobSearchForm">
+          <label for="source">Source</label>
+          <select id="source" name="source"></select>
+
+          <div id="boardField" hidden>
+            <label id="boardLabel" for="boardKey">Employer board</label>
+            <input id="boardKey" name="boardKey" maxlength="120">
+          </div>
+
           <label for="tag">Tags or titles</label>
-          <input id="tag" name="tag" maxlength="120" placeholder="solutions consultant, sales engineer" required>
+          <input id="tag" name="tag" maxlength="240" placeholder="solutions consultant, sales engineer">
 
           <div class="field-row">
             <div>
-              <label for="geo">Location slug</label>
-              <input id="geo" name="geo" maxlength="80" value="usa" placeholder="usa">
+              <label for="geo">Location</label>
+              <input id="geo" name="geo" maxlength="100" value="usa" placeholder="usa">
             </div>
             <div>
-              <label for="industry">Industry slug</label>
-              <input id="industry" name="industry" maxlength="80" placeholder="supporting">
+              <label for="industry">Category</label>
+              <input id="industry" name="industry" maxlength="100" placeholder="supporting">
             </div>
           </div>
 
-          <button type="submit" id="searchJobs">Search jobs</button>
+          <button type="submit" id="searchJobs">Search source</button>
         </form>
 
+        <p id="sourceNote" class="notice compact"></p>
         <p id="jobStatus" class="status" aria-live="polite">Ready.</p>
         <div id="jobResults" class="results" aria-live="polite"></div>
         <button type="button" id="loadMore" class="secondary" hidden>Load next page</button>
-        <p class="attribution">Listings provided by <a href="https://jobicy.com" target="_blank" rel="noreferrer">Jobicy</a>.</p>
+        <p id="attribution" class="attribution"></p>
       </section>
 
       <section aria-labelledby="manual-heading">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">MANUAL PLAN</p>
-            <h2 id="manual-heading">LinkedIn search notes</h2>
+            <p class="eyebrow">MANUAL / ALERT SOURCES</p>
+            <h2 id="manual-heading">Search plans</h2>
           </div>
           <span class="policy policy--manual">No page access</span>
         </div>
 
-        <p class="notice">LinkedIn prohibits extensions that scrape or automate its pages. This section only stores and copies a search plan.</p>
+        <p class="notice">Restricted platforms remain in this same extension as local notes. The extension does not request their host permissions or inspect their pages.</p>
 
         <form id="manualPlanForm">
+          <label for="planPlatform">Platform</label>
+          <select id="planPlatform" name="planPlatform"></select>
+
           <label for="planName">Plan name</label>
           <input id="planName" name="planName" maxlength="80" placeholder="SaaS solutions roles" required>
 

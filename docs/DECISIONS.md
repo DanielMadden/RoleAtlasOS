@@ -1,5 +1,35 @@
 # Recorded Product Decisions
 
+## 2026-11-27 — Use one unified extension for every browser capability
+
+### Status
+
+Accepted and implemented for discovery version 0.2.0.
+
+### Decision
+
+RoleAtlasOS will ship one Manifest V3 extension with an internal adapter
+registry. It will not create separate extensions for LinkedIn, Indeed, job
+boards, or ATS providers. The first executable adapters are Jobicy, Remote OK,
+Remotive, Arbeitnow, Greenhouse, Lever, and Ashby.
+
+Sources fall into three visible states inside the same product:
+
+- enabled public discovery adapters;
+- backend-required sources that cannot safely run in a browser; and
+- manual or policy-review platforms with local search plans and no page access.
+
+The extension requests only the exact public API origins used by the selected
+discovery adapter, as optional host permissions from the user's search gesture.
+It registers no content scripts. Restricted consumer sites
+receive no host permission, and credentials or employer submission secrets are
+never embedded in the extension.
+
+Search sessions are background-owned and source-specific. They retain opaque,
+page, offset, or client-side pagination state across popup closure. A central
+hard gate admits only records whose normalized workplace status is `remote`;
+hybrid, on-site, and unknown records do not enter the result queue.
+
 ## 2026-11-27 — Prefer Chrome extension adapters for application forms
 
 ### Status

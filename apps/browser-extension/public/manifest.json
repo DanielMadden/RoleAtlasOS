@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "RoleAtlasOS Search",
   "description": "Search permitted remote-job feeds and keep manual search plans without scraping restricted sites.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "action": {
     "default_title": "RoleAtlasOS Search",
     "default_popup": "src/popup.html"
@@ -12,7 +12,16 @@
     "type": "module"
   },
   "permissions": ["storage", "clipboardWrite"],
-  "host_permissions": ["https://jobicy.com/api/*"],
+  "optional_host_permissions": [
+    "https://jobicy.com/api/*",
+    "https://remoteok.com/*",
+    "https://remotive.com/api/*",
+    "https://www.arbeitnow.com/api/*",
+    "https://www.arbeitnow.co.uk/api/*",
+    "https://boards-api.greenhouse.io/*",
+    "https://api.lever.co/*",
+    "https://api.ashbyhq.com/*"
+  ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
   }

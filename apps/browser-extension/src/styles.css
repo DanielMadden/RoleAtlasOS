@@ -60,7 +60,7 @@ section {
 
 form { display: grid; gap: 8px; }
 label { color: #34433c; font-size: 12px; font-weight: 700; }
-input {
+input, select {
   width: 100%;
   padding: 9px 10px;
   border: 1px solid #cbd7d0;
@@ -70,7 +70,7 @@ input {
   font: inherit;
   font-size: 13px;
 }
-input:focus { outline: 2px solid #7bbd9a; outline-offset: 1px; }
+input:focus, select:focus { outline: 2px solid #7bbd9a; outline-offset: 1px; }
 
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .field-row > div { display: grid; gap: 8px; }
@@ -97,6 +97,7 @@ button.danger { color: #7a2e2e; background: #fbe8e8; }
 
 .status { min-height: 18px; margin: 10px 0 0; color: #53635c; font-size: 12px; }
 .notice { padding: 10px; border-radius: 9px; color: #684b18; background: #fff8e5; font-size: 12px; line-height: 1.4; }
+.notice.compact { margin: 10px 0 0; padding: 8px; }
 .attribution { margin: 10px 0 0; color: #68776f; font-size: 10px; }
 .attribution a { color: inherit; }
 

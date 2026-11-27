@@ -128,6 +128,20 @@ Communication with the local RoleAtlasOS service must be authenticated and
 schema-validated. Resume and answer data should be delivered only for the
 active approved application and removed from extension memory afterward.
 
+The extension is one product, not one extension per job site. It contains two
+registries:
+
+- discovery adapters for explicitly permitted public APIs and employer-board
+  feeds; and
+- manual-platform definitions for link, alert, and copyable-search workflows
+  that receive no host access.
+
+Provider cursors and cached feed snapshots live in background-owned search
+sessions so pagination survives popup closure and cannot accidentally reuse a
+cursor with different filters. Every normalized identifier is qualified by
+its source. Credentialed, CORS-incompatible, or high-volume collectors run in
+the future local service and feed the same normalized record model.
+
 ### General-purpose browser fallback
 
 The browser worker accepts a structured action plan, not raw model-generated
