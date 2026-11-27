@@ -25,6 +25,9 @@ recommendations, or indiscriminate applications.
 - **Applications are approval-gated.** Discovery and preparation can be highly
   automated. External submission requires an explicit approval for that
   application and a source whose rules permit the action.
+- **Form assistance uses site adapters.** A Chrome extension is the preferred
+  application runner on permitted sites; general-purpose AI screen control is
+  a fallback, not the primary workflow.
 - **Completion requires evidence.** A click is not a submission. An application
   is confirmed only by a success page, confirmation identifier, or confirmation
   message.
@@ -103,6 +106,7 @@ Implementation starts only after the scope and open decisions in the
 - [Role strategy and ranking](docs/ROLE_STRATEGY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security, privacy, and automation policy](docs/SECURITY.md)
+- [Recorded product decisions](docs/DECISIONS.md)
 - [Roadmap and open decisions](docs/ROADMAP.md)
 
 ## License

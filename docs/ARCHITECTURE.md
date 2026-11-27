@@ -20,8 +20,10 @@ The first implementation can use a TypeScript monorepo with:
 - background jobs for scheduled source synchronization;
 - isolated adapter packages for APIs, feeds, alerts, and employer ATS boards;
 - schema validation at every external-data boundary;
-- an optional browser extension or local browser-control worker for
-  user-approved, permitted application assistance; and
+- a Manifest V3 Chrome extension with site-specific adapters for
+  user-approved, permitted application assistance;
+- a general-purpose local browser-control worker only as a fallback for
+  permitted sites without an extension adapter; and
 - document rendering that can produce PDF and DOCX resume artifacts without
   committing them to git.
 
@@ -51,6 +53,9 @@ discover_feed
 open_apply_url
 prefill_permitted
 submit_permitted
+extension_assist_permitted
+extension_submit_permitted
+link_or_alert_only
 manual_only
 prohibited
 ```
@@ -98,12 +103,38 @@ The answer vault stores user-confirmed reusable answers with sensitivity,
 scope, last verification, expiry, and per-use confirmation rules. Credentials
 remain in the OS keychain or active browser session, not the vault.
 
-### Application copilot
+### Chrome extension application runner
+
+The extension is the preferred form-completion layer. Each supported site gets
+a versioned adapter that can recognize a job and application page, map known
+fields to a structured application packet, preview proposed values, fill only
+approved fields, attach the selected resume, and capture redacted outcome
+evidence.
+
+The extension should:
+
+- request the narrowest possible host permissions only when a user enables a
+  site;
+- run only after a user gesture or an explicitly approved application task;
+- keep selectors and behavior isolated per domain;
+- never read or export passwords, cookies, session tokens, or unrelated page
+  content;
+- never download or execute remote code;
+- stop at CAPTCHAs, MFA, attestations, unknown questions, or selector drift; and
+- require a final preview and fresh approval before submission unless a future
+  site-specific policy explicitly authorizes a narrower rule.
+
+Communication with the local RoleAtlasOS service must be authenticated and
+schema-validated. Resume and answer data should be delivered only for the
+active approved application and removed from extension memory afterward.
+
+### General-purpose browser fallback
 
 The browser worker accepts a structured action plan, not raw model-generated
 instructions. It uses domain allowlists, previews every field, attaches only
 the selected artifact, and stops for CAPTCHAs, MFA, unknown questions, policy
-conflicts, or a required approval.
+conflicts, or a required approval. It is used only when the domain permits
+automation and a maintained extension adapter is unavailable.
 
 ### Audit and evidence
 

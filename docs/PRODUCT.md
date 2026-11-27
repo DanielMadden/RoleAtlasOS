@@ -27,7 +27,7 @@ generic.
 - Per-job resume generation and a visible change report
 - A reusable application-answer bank with sensitivity and expiry controls
 - A private referrals and networking workspace
-- Application-form assistance on permitted domains
+- Chrome-extension application assistance on permitted domains
 - Explicit application states, receipts, and follow-up tracking
 
 ### Not in the first release
@@ -54,10 +54,15 @@ generic.
 6. Let the user dismiss, watch, shortlist, or approve a role.
 7. Build a resume only from approved candidate facts.
 8. Show the tailored resume, requirement coverage, and factual diff.
-9. After approval, open the official application and prepare allowed fields.
+9. After approval, open the official application and let a site-specific Chrome
+   extension adapter prepare allowed fields.
 10. Pause for any unknown, sensitive, or per-application question.
 11. Submit only after explicit approval and only where the operation is allowed.
 12. Record confirmation evidence and schedule appropriate follow-up.
+
+The extension is the primary form-completion mechanism. General-purpose AI
+screen control is reserved for permitted sites that do not yet have a stable
+extension adapter, and it follows the same preview and approval rules.
 
 ## Application states
 

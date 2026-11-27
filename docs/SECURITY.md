@@ -51,6 +51,7 @@ claims require review before the artifact can be approved.
 ## Application controls
 
 - Every adapter has an explicit operation policy.
+- Chrome extension permissions are granted per site and only when needed.
 - External submission requires a fresh, application-specific approval.
 - The user sees the destination, fields, answers, attachments, and material
   attestations before approval.
@@ -63,10 +64,16 @@ claims require review before the artifact can be approved.
 
 ## Platform restrictions
 
-LinkedIn and Indeed are `manual_only` under their current published terms.
+LinkedIn and Indeed are `link_or_alert_only` under their current published
+terms.
 RoleAtlasOS must not scrape or automate their interfaces without written
 permission. Google Jobs is used only as a manual discovery surface; the system
 should retrieve the underlying employer or ATS posting instead.
+
+A Chrome extension is not an exception to these rules. Extension adapters are
+enabled only where the source policy allows them. Prohibited sites remain
+limited to saved links, user-forwarded alerts, and navigation to the canonical
+employer application.
 
 Terms and access behavior must be re-reviewed before enabling or materially
 changing any adapter.
@@ -79,6 +86,9 @@ changing any adapter.
 - CSRF protection, secure cookies, restrictive CORS, and security headers for
   any networked UI;
 - per-source and per-user rate limiting;
+- least-privilege extension host permissions and no remotely hosted code;
+- authenticated, schema-validated communication between the local service and
+  extension;
 - file type, extension, and size validation for uploaded documents;
 - malware scanning before distributing uploaded files;
 - encrypted storage and TLS for any network transport;

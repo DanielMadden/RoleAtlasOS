@@ -60,10 +60,14 @@ Cover letters and recommendation letters are not part of the initial scope.
 - New-question review and answer confirmation
 - Referrals and networking workspace
 - Domain policy enforcement
+- Manifest V3 Chrome extension foundation
+- Versioned, site-specific application-form adapters
 - User-approved form opening and permitted prefilling
+- Per-site optional permissions and selector-drift detection
 - Final field and attachment preview
 - Explicit submit approval
 - Confirmation-page or email evidence
+- General-purpose AI browser control only as a permitted fallback
 
 ## Phase 5 — Broader source coverage
 
@@ -71,6 +75,7 @@ Cover letters and recommendation letters are not part of the initial scope.
   Hacker News Jobs, and ReliefWeb
 - Additional ATS providers after per-provider terms review
 - User-forwarded alert ingestion for LinkedIn, Indeed, Google, and Glassdoor
+- Chrome extension adapters for D1 sources after per-site policy review
 - Curated remote SaaS employer registry
 - Source health and terms re-review schedules
 

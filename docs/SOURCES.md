@@ -11,8 +11,11 @@ the applicable terms URL and a `last_reviewed_at` date.
   application actions require a publisher, employer, or partner credential.
 - **C — Employer-careers adapter:** integrate one employer board at a time only
   after reviewing the provider's current terms, robots policy, and limits.
-- **D — Manual or alert ingestion:** open a saved search, accept a user-supplied
-  link, or ingest an email alert; do not automate the consumer interface.
+- **D1 — Extension candidate:** no discovery API is available, but a
+  user-initiated Chrome adapter may be considered after a current terms and
+  policy review.
+- **D2 — Link or alert only:** open a saved search, accept a user-supplied link,
+  or ingest an email alert; do not automate the consumer interface.
 - **E — Automation prohibited by current terms:** ordinary manual use is
   allowed, but no unattended scraping, browser control, or automated
   application is permitted unless written permission is obtained.
@@ -63,27 +66,33 @@ Useful references:
 | --- | --- | --- |
 | LinkedIn Jobs | E | Saved-search link or user-forwarded alert only; no automated site interaction |
 | Indeed | E | Saved-search link or user-forwarded alert only without written permission |
-| Google Jobs | D | Use the original employer/ATS page; Google offers publisher markup, not a seeker search API |
-| Glassdoor | D | Manual/link-out until a permitted partner path exists |
-| ZipRecruiter | D/B | Consumer search is manual; documented partner APIs are employer/ATS-oriented |
-| Monster | D | Manual, email alert, or approved partnership |
-| CareerBuilder | D | Manual, email alert, or approved partnership |
-| SimplyHired | D | Manual or alert ingestion |
-| Talent.com | D | Manual or partnership |
-| Getwork | D | Manual or partnership |
-| Jora | D | Manual or partnership |
-| Snagajob | D | Manual or partnership |
-| Ladders | D | Manual or partnership |
-| Robert Half | C/D | Prefer direct employer career listings and alerts |
-| Randstad | C/D | Prefer direct employer career listings and alerts |
-| Kelly | C/D | Prefer direct employer career listings and alerts |
-| Adecco | C/D | Prefer direct employer career listings and alerts |
+| Google Jobs | D2 | Use the original employer/ATS page; Google offers publisher markup, not a seeker search API |
+| Glassdoor | D2 | Manual/link-out until a permitted partner path exists |
+| ZipRecruiter | D2/B | Consumer search is manual; documented partner APIs are employer/ATS-oriented |
+| Monster | D1 | Extension adapter only after current terms review; otherwise email alert or link-out |
+| CareerBuilder | D1 | Extension adapter only after current terms review; otherwise email alert or link-out |
+| SimplyHired | D1 | Extension adapter only after current terms review; otherwise alert ingestion |
+| Talent.com | D1 | Extension adapter only after current terms review; otherwise partnership or link-out |
+| Getwork | D1 | Extension adapter only after current terms review; otherwise link-out |
+| Jora | D1 | Extension adapter only after current terms review; otherwise link-out |
+| Snagajob | D1 | Extension adapter only after current terms review; otherwise link-out |
+| Ladders | D1 | Extension adapter only after current terms review; otherwise link-out |
+| Robert Half | C/D1 | Prefer direct employer career listings; extension requires policy review |
+| Randstad | C/D1 | Prefer direct employer career listings; extension requires policy review |
+| Kelly | C/D1 | Prefer direct employer career listings; extension requires policy review |
+| Adecco | C/D1 | Prefer direct employer career listings; extension requires policy review |
 
 Current boundaries are explicit: LinkedIn prohibits bots, scraping tools,
 browser extensions, and automated activity; Indeed prohibits automated access,
 extraction, and application submission without permission. Google Jobs is a
 Search presentation built from publisher `JobPosting` data rather than a public
 job-seeker API.
+
+Chrome extensions count as automation. Moving a workflow from AI screen control
+into an extension does not change the source's rules. LinkedIn and Indeed remain
+link-or-alert-only unless written permission is obtained. Class D1 sources may
+receive extension adapters only after their current terms and browser-extension
+policies are reviewed and recorded in the source registry.
 
 - [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement)
 - [LinkedIn prohibited software](https://www.linkedin.com/help/linkedin/answer/a1341387/prohibited-software-and-extensions)
