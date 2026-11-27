@@ -1,0 +1,110 @@
+# RoleAtlasOS
+
+RoleAtlasOS is a local-first, approval-gated assistant for discovering remote
+jobs, explaining their fit, producing truthful job-specific resumes, and
+helping a candidate complete permitted application workflows.
+
+> Map the market. Find the fit. Apply with evidence.
+
+The project is designed around one outcome: find worthwhile remote work without
+turning the search into an exhausting stream of duplicated listings, vague
+recommendations, or indiscriminate applications.
+
+## Product principles
+
+- **Remote is a hard gate.** On-site, hybrid, and "remote after training" roles
+  do not enter the queue.
+- **Eligibility is separate from remote status.** A remote job may still be
+  limited to a country, state, time zone, or work authorization.
+- **Fit must be explainable.** Every score identifies supporting experience,
+  missing requirements, uncertainties, and whether the role is a strong,
+  adjacent, stretch, or fallback fit.
+- **Resume tailoring must stay true.** The system can select, reorder, and
+  rephrase verified facts. It cannot invent skills, metrics, titles, dates,
+  credentials, or experience.
+- **Applications are approval-gated.** Discovery and preparation can be highly
+  automated. External submission requires an explicit approval for that
+  application and a source whose rules permit the action.
+- **Completion requires evidence.** A click is not a submission. An application
+  is confirmed only by a success page, confirmation identifier, or confirmation
+  message.
+- **Private data stays private.** Resumes, answer banks, referrals, credentials,
+  browser state, and application history are not stored in this public repo.
+
+## Initial target roles
+
+The highest-priority search lane combines customer-facing work, software,
+business systems, sales, implementation, and workflow improvement:
+
+1. Solutions Consultant / Pre-Sales Consultant
+2. Implementation, Onboarding, and Professional Services
+3. Revenue Operations, Sales Operations, and CRM Operations
+4. Business Systems and Product Business Analysis
+5. Product Operations and Product Delivery
+6. Customer Success and Technical Account work
+7. SaaS Sales
+8. Technical Project or Program Management
+9. Enterprise Product or UX Design
+10. Workflow Automation and AI Operations
+
+Remote technical support, customer support, call-center operations, quality,
+training, enablement, and general operations remain useful fallback lanes.
+
+See [Role strategy](docs/ROLE_STRATEGY.md) for titles and scoring.
+
+## How it will work
+
+```text
+approved APIs, feeds, alerts, and user-added links
+                         |
+                 source adapters
+                         |
+          normalize, expire, and deduplicate
+                         |
+          remote and eligibility hard gates
+                         |
+             explainable match ranking
+                         |
+                  candidate queue
+                         |
+          truth-constrained resume tailoring
+                         |
+            review and application approval
+                         |
+              permitted browser assistance
+                         |
+             submission evidence and audit
+```
+
+## MVP source strategy
+
+The first adapter wave should use Greenhouse, Lever, Ashby, We Work Remotely,
+Remote OK, and Jobicy. Later planned adapters include Himalayas, Arbeitnow,
+Adzuna, Jooble, Careerjet, USAJOBS, Hacker News Jobs, and ReliefWeb.
+
+LinkedIn and Indeed currently prohibit the scraping and automated activity this
+product would otherwise need. Google Jobs does not provide a seeker-side job
+search API. Those surfaces begin as manual link-outs or user-forwarded alerts,
+not unattended browser automation.
+
+See the full [source inventory](docs/SOURCES.md).
+
+## Project status
+
+The product definition is ready for review. No production collector,
+application automation, or personal-data store has been implemented yet.
+Implementation starts only after the scope and open decisions in the
+[roadmap](docs/ROADMAP.md) are approved.
+
+## Documentation
+
+- [Product definition](docs/PRODUCT.md)
+- [Job-source inventory](docs/SOURCES.md)
+- [Role strategy and ranking](docs/ROLE_STRATEGY.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Security, privacy, and automation policy](docs/SECURITY.md)
+- [Roadmap and open decisions](docs/ROADMAP.md)
+
+## License
+
+[MIT](LICENSE)
