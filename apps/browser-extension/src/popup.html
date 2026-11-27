@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoleAtlasOS Search</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">ROLEATLASOS</p>
+        <h1>Remote role search</h1>
+        <p>Search permitted feeds and keep restricted-site searches manual.</p>
+      </header>
+
+      <section aria-labelledby="feed-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ALLOWED API</p>
+            <h2 id="feed-heading">Jobicy</h2>
+          </div>
+          <span class="policy policy--allowed">Tag + cursor search</span>
+        </div>
+
+        <form id="jobSearchForm">
+          <label for="tag">Tags or titles</label>
+          <input id="tag" name="tag" maxlength="120" placeholder="solutions consultant, sales engineer" required>
+
+          <div class="field-row">
+            <div>
+              <label for="geo">Location slug</label>
+              <input id="geo" name="geo" maxlength="80" value="usa" placeholder="usa">
+            </div>
+            <div>
+              <label for="industry">Industry slug</label>
+              <input id="industry" name="industry" maxlength="80" placeholder="supporting">
+            </div>
+          </div>
+
+          <button type="submit" id="searchJobs">Search jobs</button>
+        </form>
+
+        <p id="jobStatus" class="status" aria-live="polite">Ready.</p>
+        <div id="jobResults" class="results" aria-live="polite"></div>
+        <button type="button" id="loadMore" class="secondary" hidden>Load next page</button>
+        <p class="attribution">Listings provided by <a href="https://jobicy.com" target="_blank" rel="noreferrer">Jobicy</a>.</p>
+      </section>
+
+      <section aria-labelledby="manual-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MANUAL PLAN</p>
+            <h2 id="manual-heading">LinkedIn search notes</h2>
+          </div>
+          <span class="policy policy--manual">No page access</span>
+        </div>
+
+        <p class="notice">LinkedIn prohibits extensions that scrape or automate its pages. This section only stores and copies a search plan.</p>
+
+        <form id="manualPlanForm">
+          <label for="planName">Plan name</label>
+          <input id="planName" name="planName" maxlength="80" placeholder="SaaS solutions roles" required>
+
+          <label for="planTags">Tags or titles</label>
+          <input id="planTags" name="planTags" maxlength="240" placeholder="solutions consultant, pre-sales, implementation" required>
+
+          <label for="planLocation">Location</label>
+          <input id="planLocation" name="planLocation" maxlength="120" value="United States">
+
+          <label class="checkbox-row">
+            <input id="remoteOnly" name="remoteOnly" type="checkbox" checked>
+            Fully remote only
+          </label>
+
+          <button type="submit">Save plan</button>
+        </form>
+
+        <p id="planStatus" class="status" aria-live="polite"></p>
+        <div id="savedPlans" class="plans"></div>
+      </section>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

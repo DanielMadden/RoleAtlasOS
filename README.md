@@ -94,10 +94,11 @@ See the full [source inventory](docs/SOURCES.md).
 
 ## Project status
 
-The product definition is ready for review. No production collector,
-application automation, or personal-data store has been implemented yet.
-Implementation starts only after the scope and open decisions in the
-[roadmap](docs/ROADMAP.md) are approved.
+The product definition is ready for review. A first Manifest V3 search
+extension now implements permitted Jobicy tag search and cursor pagination plus
+local-only manual search plans for LinkedIn. No application automation or
+personal-data store has been implemented yet. See the
+[extension README](apps/browser-extension/README.md).
 
 ## Documentation
 

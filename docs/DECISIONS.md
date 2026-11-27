@@ -49,3 +49,22 @@ enabled.
 - Stops for CAPTCHA, MFA, attestations, new questions, or selector drift
 - Separate `submitted` and `confirmed` evidence states
 - Redacted diagnostics and synthetic test fixtures
+
+## 2026-11-27 — Do not implement LinkedIn scraping
+
+### Status
+
+Accepted after re-verifying LinkedIn's current published policy.
+
+### Decision
+
+The extension will not request LinkedIn host permissions, inject scripts into
+LinkedIn, scrape job cards, paginate LinkedIn results, or automate LinkedIn
+actions. LinkedIn's official guidance expressly prohibits browser extensions
+that scrape or automate its pages.
+
+The initial extension instead implements tag search and cursor pagination
+against Jobicy's explicitly supported public API. It stores LinkedIn search
+plans locally so the user can copy the same tags into LinkedIn manually. This
+keeps the reusable search and pagination engine moving without risking the
+user's LinkedIn account or violating the repository's source policy.

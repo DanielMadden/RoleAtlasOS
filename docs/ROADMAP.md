@@ -32,6 +32,12 @@ Proposed first slice:
 
 No application automation is included in this phase.
 
+Started early as a reusable foundation:
+
+- [x] Manifest V3 extension shell
+- [x] Jobicy tag search and cursor pagination
+- [x] LinkedIn manual search-plan storage with no LinkedIn page access
+
 ## Phase 2 — Ranking and feedback
 
 - Candidate preference model

@@ -2,6 +2,7 @@
 node_modules/
 .next/
 dist/
+apps/browser-extension/dist/
 build/
 coverage/
 
