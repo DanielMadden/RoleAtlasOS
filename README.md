@@ -107,6 +107,7 @@ personal-data store has been implemented yet. See the
 
 - [Product definition](docs/PRODUCT.md)
 - [Job-source inventory](docs/SOURCES.md)
+- [Manual-platform DevTools research](docs/MANUAL_PLATFORM_RESEARCH.md)
 - [Role strategy and ranking](docs/ROLE_STRATEGY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security, privacy, and automation policy](docs/SECURITY.md)

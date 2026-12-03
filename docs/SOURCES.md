@@ -107,6 +107,11 @@ link-or-alert-only unless written permission is obtained. Class D1 sources may
 receive extension adapters only after their current terms and browser-extension
 policies are reviewed and recorded in the source registry.
 
+A bounded logged-in DevTools inspection of LinkedIn, Indeed, Google job results,
+and Glassdoor is recorded in
+[Manual Platform DevTools Research](MANUAL_PLATFORM_RESEARCH.md). It documents
+technical page shape without enabling automation or storing page captures.
+
 - [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement)
 - [LinkedIn prohibited software](https://www.linkedin.com/help/linkedin/answer/a1341387/prohibited-software-and-extensions)
 - [Indeed Terms](https://www.indeed.com/legal?hl=en)
